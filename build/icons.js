@@ -1,0 +1,8 @@
+const fs=require('fs');const L=require('@iconify-json/logos/icons.json');const S=require('simple-icons');
+const out=process.argv[2];
+const map={n8n:'n8n-icon',whatsapp:'whatsapp-icon',gmail:'google-gmail',hubspot:'hubspot',shopify:'shopify',slack:'slack',gcal:'google-calendar',instagram:'instagram-icon',facebook:'facebook',tiktok:'tiktok-icon',openai:'openai-icon',claude:'claude-icon',stripe:'stripe',xero:'xero',notion:'notion-icon',zapier:'zapier-icon',ga:'google-analytics',meta:'meta-icon',woocommerce:'woocommerce',zendesk:'zendesk-icon',linkedin:'linkedin-icon',gdrive:'google-drive',twilio:'twilio-icon',elevenlabs:'elevenlabs-icon',youtube:'youtube-icon',wordpress:'wordpress-icon',webflow:'webflow',airtable:'airtable',gmaps:'google-maps',telegram:'telegram',mailchimp:'mailchimp-freddie',trello:'trello',pipedrive:'pipedrive',salesforce:'salesforce',github:'github-icon',figma:'figma'};
+const W=L.width||256,H=L.height||256;
+for(const [k,v] of Object.entries(map)){const i=L.icons[v];if(!i){console.log('miss',k);continue}
+ const w=i.width||W,h=i.height||H;fs.writeFileSync(`${out}/${k}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${i.left||0} ${i.top||0} ${w} ${h}">${i.body}</svg>`)}
+for(const [k,n] of Object.entries({gsheets:'siGooglesheets',calendly:'siCalendly',make:'siMake',quickbooks:'siQuickbooks'})){const i=S[n];fs.writeFileSync(`${out}/${k}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${i.hex}" d="${i.path}"/></svg>`)}
+fs.writeFileSync(`${out}/CREDITS.txt`,'Brand logos: gilbarbara/logos via @iconify-json/logos (CC0) and simple-icons (CC0). Every logo is a trademark of its owner, used only to name tools Digiwork works with.\n');
