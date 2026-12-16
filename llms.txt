@@ -1,0 +1,40 @@
+# Digiwork
+
+> Digiwork is a global, fully remote AI agency founded by Umer Raaj. It builds content, websites, AI chat and voice assistants, n8n AI agent workflows, custom CRMs and automations for businesses of every size. Contact: query@digiwork.online.
+
+Digiwork is based in Dubai, United Arab Emirates, and works remotely with businesses in any country. Assistants reply in English, Arabic, Urdu and Hindi. Every project gets a fixed price after a free 15-minute call. Clients own their accounts, data and workflows.
+
+## Services
+- [Content creation](https://digiwork.online/services/content-creation/): Reels, shorts and carousels made for you every month, ready to post.
+- [Websites and landing pages](https://digiwork.online/services/websites/): Fast, mobile-first sites built, published and connected to WhatsApp and booking.
+- [AI chat and voice assistants](https://digiwork.online/services/ai-assistants/): Chatbots, WhatsApp auto-replies and an AI receptionist that answer for you.
+- [n8n AI agents](https://digiwork.online/services/n8n-ai-agents/): Fully automated n8n flows where AI agents read, decide and act across your apps.
+- [CRM and automation](https://digiwork.online/services/crm-and-automation/): A custom CRM, follow-ups, booking reminders, invoices and reports that run themselves.
+
+## Industries
+- [Dentists](https://digiwork.online/industries/dentists/): Answer every patient message, fill the calendar and cut no-shows with an AI assistant, automatic reminders and a recall system that runs itself.
+- [Clinics and doctors](https://digiwork.online/industries/clinics/): Give patients instant answers, take bookings around the clock and follow up after every visit, without adding front-desk staff.
+- [Real estate](https://digiwork.online/industries/real-estate/): Reply to every property enquiry in seconds, qualify buyers by budget and area, book viewings and follow up until they're ready.
+- [Restaurants and cafés](https://digiwork.online/industries/restaurants/): Take reservations and orders on WhatsApp, answer menu questions instantly, and turn happy guests into reviews and regulars.
+- [Gyms and coaches](https://digiwork.online/industries/gyms-and-coaches/): Turn enquiries into trial sessions, remind members before renewals, and post content every day without filming every day.
+- [Salons and spas](https://digiwork.online/industries/salons-and-spas/): Let clients book any time, send reminders that cut no-shows, and bring them back when it's time for their next visit.
+- [Law firms](https://digiwork.online/industries/law-firms/): Qualify new enquiries, collect documents and book consultations automatically, so your lawyers spend their time on legal work.
+- [E-commerce brands](https://digiwork.online/industries/ecommerce/): Answer 'where is my order?' automatically, recover abandoned carts, and turn delivered orders into reviews and repeat buyers.
+- [Tech and SaaS companies](https://digiwork.online/industries/tech-and-saas/): Qualify trial sign-ups, answer support tickets from your docs, and keep your CRM, product data and reports in sync, so your team ships instead of copying data.
+- [Marketing agencies](https://digiwork.online/industries/marketing-agencies/): Automate client reports, content production and new-business outreach, so your team spends its time on strategy and creative work.
+- [Manufacturing](https://digiwork.online/industries/manufacturing/): Turn emailed orders and RFQs into structured data, keep stock and production updates flowing to customers, and get a daily report without building it by hand.
+- [Logistics and transport](https://digiwork.online/industries/logistics/): Answer 'where is my shipment?' instantly, collect and check documents automatically, and keep customers updated at every step.
+- [Construction and contractors](https://digiwork.online/industries/construction/): Reply to project enquiries fast, collect the details you need to quote, and keep clients updated on site progress without endless calls.
+- [Hotels and holiday homes](https://digiwork.online/industries/hotels/): Answer guest questions in any language around the clock, send check-in details automatically and turn good stays into reviews.
+- [Schools, academies and tutors](https://digiwork.online/industries/education/): Answer admission questions instantly, book trial classes, remind students and keep parents updated without a full-time admin team.
+- [Accounting and finance firms](https://digiwork.online/industries/finance-and-accounting/): Collect client documents automatically, chase what's missing before deadlines, and answer routine client questions without tying up your accountants.
+- [Car dealers and garages](https://digiwork.online/industries/automotive/): Reply to every car enquiry in seconds, book test drives and services, and remind customers when their next service is due.
+- [Travel agencies](https://digiwork.online/industries/travel-agencies/): Answer trip enquiries instantly, collect traveller details for quotes, and send itineraries and reminders automatically.
+- [Recruitment and HR](https://digiwork.online/industries/recruitment/): Screen every CV against the role, book interviews automatically and onboard new hires with the right documents and messages.
+- [Retail shops and chains](https://digiwork.online/industries/retail/): Answer stock and price questions instantly, send offers to past customers and bring shoppers back with a loyalty flow that runs itself.
+
+## Get started
+- [Book a free 15-minute call](https://digiwork.online/contact/)
+- [Free AI audit](https://digiwork.online/free-ai-audit/)
+- [Automation checklist](https://digiwork.online/resources/automation-checklist/)
+- [Pricing and plans](https://digiwork.online/pricing/)
