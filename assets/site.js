@@ -185,6 +185,7 @@ $$('[data-chat]').forEach(box=>{const lines=JSON.parse(box.dataset.chat);if(stil
   else{const d=document.createElement('div');d.className='q';d.textContent=l[1];box.appendChild(d);setTimeout(step,900)}};step()});
 
 /* ---------- checklist ---------- */
+const sn=$('#sentNote');if(sn&&/[?&]sent=1/.test(location.search)){sn.hidden=false;track('form_sent_view')}
 const ck=$('#checklist');
 if(ck){const boxes=[...ck.querySelectorAll('input[type=checkbox]')],KEY='dw-check';let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
  boxes.forEach(b=>{b.checked=saved.includes(b.value)});
@@ -220,7 +221,7 @@ $$('form[data-form]').forEach(f=>{
    const j=await r.json().catch(()=>({}));clearTimeout(t);
    if(!r.ok||!j.success)throw new Error((j.message||'failed')+' ('+r.status+')');
    msg.className='fmsg ok';msg.textContent='Sent! Thanks, we got your message.';
-   setTimeout(()=>{location.href=href('thank-you/')},700);
+   setTimeout(()=>{location.href=href('resources/automation-checklist/')+'?sent=1'},700);
   }catch(err){clearTimeout(t);msg.className='fmsg err';msg.innerHTML=`That didn't go through. Please try again, or email us at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.<br><small style="font-weight:400;opacity:.75">Reason: ${esc(err.name==='AbortError'?'timed out':err.message||'unknown')}</small>`;btn.disabled=false;btn.innerHTML=label}
  })});
 
