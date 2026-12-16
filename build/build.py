@@ -15,7 +15,7 @@ LOGO = '<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect
 ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Digiwork", "alternateName": "Digiwork agency", "url": SITE,
        "logo": SITE + "assets/icon-512.png", "image": SITE + "assets/og.png", "email": "query@digiwork.online",
        "description": "Global AI agency that builds content, websites, AI assistants, n8n AI agents, CRMs and automations for businesses.",
-       "areaServed": ["Worldwide", "United Arab Emirates", "Pakistan"], "founder": {"@type": "Person", "name": "Umer Raaj"},
+       "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "founder": {"@type": "Person", "name": "Umer Raaj"},
        "sameAs": ["https://instagram.com/digiwork.ai"],
        "knowsAbout": ["AI automation", "n8n", "AI agents", "AI chatbots", "CRM", "Website design", "Social media content"]}
 
@@ -54,7 +54,6 @@ def header():
 def footer():
     sv = "".join(f'<a href="@/services/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)
     ind = "".join(f'<a href="@/industries/{i["slug"]}/">{i["name"]}</a>' for i in INDUSTRIES[:6])
-    loc = "".join(f'<a href="@/locations/{l["slug"]}/">AI agency in {l["city"]}</a>' for l in LOCATIONS)
     return f'''<footer class="foot"><div class="wrap">
  <div class="big rv">digiwork <span>agency</span></div>
  <div class="fcols">
@@ -63,7 +62,7 @@ def footer():
   <div><b>Services</b>{sv}<a href="@/services/">All services</a></div>
   <div><b>Industries</b>{ind}<a href="@/industries/">All industries</a></div>
   <div><b>Company</b><a href="@/about/">About</a><a href="@/pricing/">Pricing</a><a href="@/free-ai-audit/">Free AI audit</a><a href="@/resources/automation-checklist/">Automation checklist</a><a href="@/contact/">Contact</a></div>
-  <div><b>Locations</b>{loc}</div>
+  <div><b>Address</b><p>Dubai<br>United Arab Emirates</p><p style="margin-top:10px">Working with clients worldwide, fully remote.</p></div>
  </div>
  <div class="frow"><span>© <span data-year>{TODAY[:4]}</span> Digiwork · <a href="@/privacy/">Privacy</a> · <a href="@/terms/">Terms</a></span><span>Product names and logos are trademarks of their owners.</span></div>
 </div></footer>
@@ -297,27 +296,6 @@ for i in INDUSTRIES:
 {cta_band(h="Let's automate your " + {"dentists":"clinic","clinics":"clinic","real-estate":"agency","restaurants":"restaurant","gyms-and-coaches":"gym","salons-and-spas":"salon","law-firms":"firm","ecommerce":"store"}[i["slug"]], p="Book a free 15-minute call, or get a free AI audit first.")}'''
     page(f'industries/{i["slug"]}/', title, desc, body, [crumbs_ld(trail), faq_ld(i["faq"])], "0.8")
 
-# ---------------- LOCATIONS ----------------
-for l in LOCATIONS:
-    trail = [("Home",""),(f'AI agency in {l["city"]}', f'locations/{l["slug"]}/')]
-    notes = "".join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in l["notes"])
-    inds = "".join(f'<a href="@/industries/{s}/"><b>{IN[s]["name"]}</b><span>{E(IN[s]["tag"])}</span><i>See the plan →</i></a>' for s in l["inds"])
-    svc = "".join(f'<a class="card" href="@/services/{s["slug"]}/">{g(s["icon"])}<h3>{s["name"]}</h3><p>{E(s["short"])}</p><span class="more">Learn more <span class="ar">→</span></span></a>' for s in SERVICES)
-    faq = [(f'Do you have an office in {l["city"]}?', f'We work fully remotely with businesses in {l["area"]}. Calls happen on video at a time that suits you.'),
-           ("Which languages can the assistants reply in?", f'{l["langs"]}, matching the language the customer writes in.'),
-           ("How do we get started?", "Book a free 15-minute call. We'll learn how your business runs and send a plan with a fixed price.")]
-    body = f'''<section class="phero dots"><div class="wrap"><div>{crumbs(trail)}
- <h1 class="split">AI automation agency for businesses in {l["city"]}</h1><p class="lede fade-in">{E(l["lede"])}</p>
- <div class="ctas fade-in" style="--d:.5s">{book(where=l["slug"])}<a class="btn ghost" href="@/free-ai-audit/">Get a free AI audit</a></div></div>
- <div class="fade-in" style="--d:.3s">{visual("chat", l["chat"])}</div></div></section>
-<section class="white"><div class="wrap"><div class="sec-head rv"><h2>Built for how {l["city"]} does business</h2><p>Remote, but tuned to your customers, your language and your hours.</p></div><div class="rules three" style="margin-top:0">{notes}</div></div></section>
-<section><div class="wrap"><div class="sec-head rv"><h2>Industries we help in {l["city"]}</h2><p>Pick yours to see the systems we'd build first.</p></div><div class="ind rv">{inds}</div></div></section>
-<section class="white"><div class="wrap"><div class="sec-head rv"><h2>Our services</h2><p>Every service is delivered remotely, with video calls whenever you need them.</p></div><div class="grid">{svc}</div></div></section>
-{faq_block(faq)}
-{cta_form(h=f"Tell us about your {l['city']} business")}'''
-    page(f'locations/{l["slug"]}/', f'AI automation agency in {l["city"]} | Digiwork', f'Digiwork builds AI chatbots, WhatsApp assistants, n8n AI agents, websites and content for businesses in {l["area"]}. Book a free 15-minute call.', body,
-         [crumbs_ld(trail), faq_ld(faq), {"@type": "Service", "name": f"AI automation in {l['city']}", "provider": {"@id": SITE + "#org"}, "areaServed": l["city"]}], "0.7")
-
 # ---------------- PRICING ----------------
 tr = [("Home",""),("Pricing","pricing/")]
 pricing = f'''<section class="phero solo dots"><div class="wrap"><div>{crumbs(tr)}
@@ -339,22 +317,22 @@ page("pricing/", "Pricing and plans | Digiwork", "Work with Digiwork as a single
 # ---------------- ABOUT ----------------
 tr = [("Home",""),("About","about/")]
 about = f'''<section class="phero solo dots"><div class="wrap"><div>{crumbs(tr)}
- <h1 class="split">We build <em>digital workers</em> for businesses</h1><p class="lede fade-in">Digiwork is a global, fully remote AI agency founded by Umer Raaj. We take the repetitive work off business owners' plates with content, websites, AI assistants, n8n agents and CRMs that run on their own.</p></div></div></section>
+ <h1 class="split">We build <em>digital workers</em> for businesses</h1><p class="lede fade-in">Digiwork is a global AI agency based in Dubai and founded by Umer Raaj. We take the repetitive work off business owners' plates with content, websites, AI assistants, n8n agents and CRMs that run on their own.</p></div></div></section>
 <section class="white"><div class="wrap"><div class="sec-head rv"><h2>How we work</h2><p>Five rules behind every system we build.</p></div>
  <div class="rules" style="margin-top:0"><div class="rv"><b>Start with the biggest time-waster</b><p>We fix the task that costs you the most hours first, then move on.</p></div><div class="rv" style="--d:.06s"><b>You own everything</b><p>Your accounts, your data, your files. Nothing is locked to us.</p></div><div class="rv" style="--d:.12s"><b>A person where it matters</b><p>Agents ask for approval before anything sensitive goes out.</p></div><div class="rv" style="--d:.18s"><b>Plain language</b><p>No jargon in calls, plans or handovers.</p></div></div>
  <div class="rules three" style="margin-top:16px"><div class="rv"><b>We watch what we build</b><p>Every workflow is monitored, and we fix what breaks.</p></div><div class="rv"><b>Fixed prices</b><p>You know the full cost before we start.</p></div><div class="rv"><b>Anywhere</b><p>We work remotely with businesses in any country and time zone.</p></div></div></div></section>
 {tools_strip()}
-<section><div class="wrap split2"><div class="rv"><h2>Where we work</h2><p class="lede" style="margin-top:18px">Fully remote, with clients wherever they are. These are the markets we focus on most.</p></div>
- <div class="ind rv" style="grid-template-columns:1fr">{"".join(f'<a href="@/locations/{l["slug"]}/"><b>{l["city"]}</b><span>{E(l["area"])} · {E(l["langs"])}</span><i>See more →</i></a>' for l in LOCATIONS)}</div></div></section>
+<section><div class="wrap split2"><div class="rv"><h2>Where we are</h2><p class="lede" style="margin-top:18px">Digiwork is based in Dubai and works fully remotely with businesses in any country and time zone.</p></div>
+ <div class="ind rv" style="grid-template-columns:1fr"><a href="@/contact/"><b>Dubai, United Arab Emirates</b><span>query@digiwork.online · Calls on video, in your time zone</span><i>Contact us →</i></a></div></div></section>
 {cta_band(h="Let's talk about your business")}'''
-page("about/", "About Digiwork | Global AI agency", "Digiwork is a global, fully remote AI agency founded by Umer Raaj. We build content, websites, AI assistants, n8n agents and CRMs that take repetitive work off your plate.", about, [crumbs_ld(tr)], "0.6")
+page("about/", "About Digiwork | Global AI agency", "Digiwork is a global AI agency based in Dubai and founded by Umer Raaj. We build content, websites, AI assistants, n8n agents and CRMs that take repetitive work off your plate.", about, [crumbs_ld(tr)], "0.6")
 
 # ---------------- CONTACT ----------------
 tr = [("Home",""),("Contact","contact/")]
 contact = f'''<section class="phero dots" id="book"><div class="wrap" style="align-items:start"><div>{crumbs(tr)}
  <h1 class="split">Book a free <em>15-minute call</em></h1><p class="lede fade-in">Tell us about your business and the task that takes most of your time. We'll reply with a time for a call and a first idea of what we'd build.</p>
  <ul class="ticks fade-in" style="--d:.5s"><li>No cost and no commitment</li><li>A clear plan and a fixed price after the call</li><li>Calls on video, at a time that suits your time zone</li></ul>
- <div class="facts fade-in" style="--d:.6s"><span><a href="mailto:query@digiwork.online">query@digiwork.online</a></span><span><a href="https://instagram.com/digiwork.ai" target="_blank" rel="noopener">Instagram @digiwork.ai</a></span><span data-wa-wrap hidden><a href="#" data-wa>WhatsApp</a></span></div></div>
+ <div class="facts fade-in" style="--d:.6s"><span>Dubai, United Arab Emirates</span><span><a href="mailto:query@digiwork.online">query@digiwork.online</a></span><span><a href="https://instagram.com/digiwork.ai" target="_blank" rel="noopener">Instagram @digiwork.ai</a></span><span data-wa-wrap hidden><a href="#" data-wa>WhatsApp</a></span></div></div>
  <div class="fade-in" style="--d:.3s">{contact_form()}</div></div></section>
 <section class="white"><div class="wrap"><div class="sec-head rv"><h2>What happens next</h2><p>Three steps from your message to a working system.</p></div>
  <ol class="steps"><li class="rv"><h3>We reply</h3><p>By email with a few times for the call.</p></li><li class="rv" style="--d:.08s"><h3>15-minute call</h3><p>We learn how your business runs and where time is lost.</p></li><li class="rv" style="--d:.16s"><h3>Your plan</h3><p>What we'd build first, how, and a fixed price.</p></li><li class="rv" style="--d:.24s"><h3>We build</h3><p>Only once you've said yes.</p></li></ol></div></section>'''
@@ -370,7 +348,7 @@ audit = f'''<section class="phero dots"><div class="wrap" style="align-items:sta
   <input type="hidden" name="_subject" value="Free AI audit request from digiwork.online"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
   <label class="hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
   <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-  <div class="row2"><label>Business and country<input name="business" required placeholder="e.g. Salon, Lahore"></label><label>Team size<select name="team"><option>Just me</option><option>2 to 5</option><option>6 to 20</option><option>21 to 50</option><option>More than 50</option></select></label></div>
+  <div class="row2"><label>Business and country<input name="business" required placeholder="e.g. Salon, Dubai"></label><label>Team size<select name="team"><option>Just me</option><option>2 to 5</option><option>6 to 20</option><option>21 to 50</option><option>More than 50</option></select></label></div>
   <label>Website or Instagram (optional)<input name="website" placeholder="e.g. instagram.com/yourbusiness"></label>
   <label>Which tasks does your team repeat every day?<textarea name="tasks" id="auditTasks" required placeholder="e.g. answering price questions on WhatsApp, booking appointments, sending reminders"></textarea></label>
   <button class="btn lime" type="submit">Send me my free audit <span class="ar">→</span></button><p class="fmsg" role="status">We only use your details to send your audit.</p></form></div></div></section>
@@ -438,16 +416,13 @@ llms = f"""# Digiwork
 
 > Digiwork is a global, fully remote AI agency founded by Umer Raaj. It builds content, websites, AI chat and voice assistants, n8n AI agent workflows, custom CRMs and automations for businesses of every size. Contact: query@digiwork.online.
 
-Digiwork works with businesses in any country, with a focus on Dubai and the UAE, Lahore and Karachi. Assistants reply in English, Arabic, Urdu and Hindi. Every project gets a fixed price after a free 15-minute call. Clients own their accounts, data and workflows.
+Digiwork is based in Dubai, United Arab Emirates, and works remotely with businesses in any country. Assistants reply in English, Arabic, Urdu and Hindi. Every project gets a fixed price after a free 15-minute call. Clients own their accounts, data and workflows.
 
 ## Services
 """ + "\n".join(f"- [{s['name']}]({SITE}services/{s['slug']}/): {s['short']}" for s in SERVICES) + """
 
 ## Industries
 """ + "\n".join(f"- [{i['name']}]({SITE}industries/{i['slug']}/): {i['lede']}" for i in INDUSTRIES) + f"""
-
-## Locations
-""" + "\n".join(f"- [AI automation agency in {l['city']}]({SITE}locations/{l['slug']}/)" for l in LOCATIONS) + f"""
 
 ## Get started
 - [Book a free 15-minute call]({SITE}contact/)
