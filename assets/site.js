@@ -4,7 +4,8 @@ const CONFIG={
  whatsapp:"",        // international format, digits only, e.g. "923001234567". Empty = no WhatsApp button.
  calendly:"",        // e.g. "https://calendly.com/digiwork/15min". Empty = booking buttons go to the contact page.
  ga4:"",             // e.g. "G-XXXXXXXXXX". Empty = no Google Analytics.
- metaPixel:""        // e.g. "123456789012345". Empty = no Meta pixel.
+ metaPixel:"",       // e.g. "123456789012345". Empty = no Meta pixel.
+ web3formsKey:""     // access key from web3forms.com. Empty = forms fall back to FormSubmit.
 };
 {
 const ASSETS=new URL('.',document.currentScript.src).href, ROOT=new URL('..',ASSETS).href;
@@ -197,10 +198,10 @@ if(ck){const boxes=[...ck.querySelectorAll('input[type=checkbox]')],KEY='dw-chec
 /* ---------- audit prefill from checklist ---------- */
 const at=$('#auditTasks');if(at&&!$('#checklist')){try{const l=JSON.parse(localStorage.getItem('dw-check')||'[]');if(l.length&&!at.value)at.value=l.join('\n')}catch(e){}}
 
-/* ---------- forms (standard POST to FormSubmit, which emails CONFIG.email) ---------- */
+/* ---------- forms: Web3Forms (fast, emails CONFIG.email) with FormSubmit as fallback ---------- */
 $$('form[data-form]').forEach(f=>{
- const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
- f.addEventListener('submit',e=>{
+ const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]'),label=btn?btn.innerHTML:'';
+ f.addEventListener('submit',async e=>{
   f.querySelectorAll('.field-err').forEach(x=>x.remove());let bad=null;
   f.querySelectorAll('[required]').forEach(el=>{const v=el.value.trim();let m='';
    if(!v)m='Please fill this in.';else if(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))m='Please enter a valid email address.';
@@ -208,8 +209,19 @@ $$('form[data-form]').forEach(f=>{
   const hp=f.querySelector('[name=_honey]');
   if(bad||(hp&&hp.value)){e.preventDefault();if(bad)bad.focus();return}
   track('generate_lead',{form:f.dataset.form});
-  if(btn){btn.textContent='Sending…';btn.style.opacity='.7'}
-  if(msg){msg.className='fmsg';msg.textContent='Sending your message…'}
+  if(!CONFIG.web3formsKey){if(btn){btn.textContent='Sending…';btn.style.opacity='.7'}return}
+  e.preventDefault();
+  const d={};new FormData(f).forEach((v,k)=>{if(!k.startsWith('_')&&v)d[k]=v});
+  const body={access_key:CONFIG.web3formsKey,subject:(f.dataset.form==='audit'?'Free AI audit request: ':'New enquiry: ')+(d.business||d.name||''),from_name:'Digiwork website',form:f.dataset.form,page:location.pathname,...d};
+  if(d.email)body.replyto=d.email;
+  btn.disabled=true;btn.textContent='Sending…';msg.className='fmsg';msg.textContent='';
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+   const j=await r.json().catch(()=>({}));clearTimeout(t);
+   if(!r.ok||!j.success)throw new Error(j.message||'failed');
+   msg.className='fmsg ok';msg.textContent='Sent! Thanks, we got your message.';
+   setTimeout(()=>{location.href=href('thank-you/')},700);
+  }catch(err){clearTimeout(t);msg.className='fmsg err';msg.innerHTML=`That didn't go through. Please try again, or email us at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;btn.disabled=false;btn.innerHTML=label}
  })});
 
 /* ---------- cursor follower ---------- */
