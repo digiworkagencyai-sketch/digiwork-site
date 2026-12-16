@@ -90,7 +90,7 @@ def crumbs(trail):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(out) + '</nav>'
 
 NEEDS = [s["name"] for s in SERVICES] + ["Brand design", "Not sure yet"]
-def contact_form(kind="contact", title_btn="Send and book my call"):
+def contact_form(kind="contact", title_btn="Send my message"):
     opts = "".join(f"<option>{E(n)}</option>" for n in NEEDS)
     return f'''<form class="f" data-form="{kind}" action="https://api.web3forms.com/submit" method="POST" novalidate>
  <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/resources/automation-checklist/?sent=1">
@@ -372,7 +372,7 @@ tr = [("Home",""),("Automation checklist","resources/automation-checklist/")]
 groups = "".join(f'<fieldset class="rv"><legend>{E(t)}</legend>' + "".join(f'<label><input type="checkbox" value="{E(a)}"><span>{E(a)}{f"<small>{E(b)}</small>" if b else ""}</span></label>' for a, b in items) + '</fieldset>' for t, items in CHECKLIST)
 n = sum(len(x[1]) for x in CHECKLIST)
 check = f'''<section class="phero solo dots"><div class="wrap"><div>{crumbs(tr)}
- <h1 class="split">{n} business tasks you can <em>automate with AI</em></h1><p class="fmsg ok" id="sentNote" hidden style="margin:0 0 22px;max-width:640px;font-size:16px">✓ Thanks, your message reached us at query@digiwork.online. We'll reply by email, usually within one working day. While you wait, tick the tasks you'd like to automate.</p>
+ <h1 class="split">{n} business tasks you can <em>automate with AI</em></h1><p class="fmsg ok" id="sentNote" hidden style="margin:0 0 22px;max-width:640px;font-size:16px">✓ Thanks, your message reached us at query@digiwork.online. We'll reply by email, usually within one working day. Want to talk sooner? <a data-book="after-send" href="@/contact/#book" style="font-weight:700">Pick a time for your 15-min call →</a></p>
  <p class="lede fade-in">Tick every task your team still does by hand. Your score shows how much work an AI system could take over, and you can send the list for a free audit.</p></div></div></section>
 <section style="padding-top:24px"><div class="wrap split2 top cl">
  <div class="check" id="checklist">{groups}</div>
