@@ -92,7 +92,8 @@ def crumbs(trail):
 NEEDS = [s["name"] for s in SERVICES] + ["Brand design", "Not sure yet"]
 def contact_form(kind="contact", title_btn="Send and book my call"):
     opts = "".join(f"<option>{E(n)}</option>" for n in NEEDS)
-    return f'''<form class="f" data-form="{kind}" action="https://formsubmit.co/query@digiwork.online" method="POST" novalidate>
+    return f'''<form class="f" data-form="{kind}" action="https://api.web3forms.com/submit" method="POST" novalidate>
+ <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/thank-you/">
  <input type="hidden" name="_next" value="https://digiwork.online/thank-you/">
  <input type="hidden" name="_subject" value="New {kind} enquiry from digiwork.online"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
  <label class="hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
@@ -352,7 +353,8 @@ audit = f'''<section class="phero dots"><div class="wrap" style="align-items:sta
  <h1 class="split">Get a free <em>AI audit</em> of your business</h1><p class="lede fade-in">Tell us how your business runs. We'll send you a short written plan: the three tasks worth automating first, the tools we'd use, and how long each would take to build.</p>
  <ul class="ticks fade-in" style="--d:.5s"><li>Free, with no call needed</li><li>Written for your business, not a template</li><li>Sent by email, usually within two working days</li></ul>
  <p class="fade-in muted" style="--d:.6s;margin-top:22px">Want a head start? <a class="tlink" href="@/resources/automation-checklist/">Tick your tasks in the checklist</a> and they'll be added here.</p></div>
- <div class="fade-in" style="--d:.3s"><form class="f" data-form="audit" action="https://formsubmit.co/query@digiwork.online" method="POST" novalidate>
+ <div class="fade-in" style="--d:.3s"><form class="f" data-form="audit" action="https://api.web3forms.com/submit" method="POST" novalidate>
+ <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/thank-you/">
   <input type="hidden" name="_next" value="https://digiwork.online/thank-you/">
   <input type="hidden" name="_subject" value="Free AI audit request from digiwork.online"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
   <label class="hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
