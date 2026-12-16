@@ -5,7 +5,7 @@ const CONFIG={
  calendly:"",        // e.g. "https://calendly.com/digiwork/15min". Empty = booking buttons go to the contact page.
  ga4:"",             // e.g. "G-XXXXXXXXXX". Empty = no Google Analytics.
  metaPixel:"",       // e.g. "123456789012345". Empty = no Meta pixel.
- web3formsKey:""     // access key from web3forms.com. Empty = forms fall back to FormSubmit.
+ web3formsKey:"f41b9970-cf64-4e04-beb6-42fc974b6282"     // access key from web3forms.com. Empty = forms fall back to FormSubmit.
 };
 {
 const ASSETS=new URL('.',document.currentScript.src).href, ROOT=new URL('..',ASSETS).href;
@@ -211,7 +211,7 @@ $$('form[data-form]').forEach(f=>{
   track('generate_lead',{form:f.dataset.form});
   if(!CONFIG.web3formsKey){if(btn){btn.textContent='Sending…';btn.style.opacity='.7'}return}
   e.preventDefault();
-  const d={};new FormData(f).forEach((v,k)=>{if(!k.startsWith('_')&&v)d[k]=v});
+  const d={};new FormData(f).forEach((v,k)=>{if(!k.startsWith('_')&&!['access_key','redirect'].includes(k)&&v)d[k]=v});
   const body={access_key:CONFIG.web3formsKey,subject:(f.dataset.form==='audit'?'Free AI audit request: ':'New enquiry: ')+(d.business||d.name||''),from_name:'Digiwork website',form:f.dataset.form,page:location.pathname,...d};
   if(d.email)body.replyto=d.email;
   btn.disabled=true;btn.textContent='Sending…';msg.className='fmsg';msg.textContent='';
