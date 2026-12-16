@@ -218,10 +218,10 @@ $$('form[data-form]').forEach(f=>{
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ctl.signal});
    const j=await r.json().catch(()=>({}));clearTimeout(t);
-   if(!r.ok||!j.success)throw new Error(j.message||'failed');
+   if(!r.ok||!j.success)throw new Error((j.message||'failed')+' ('+r.status+')');
    msg.className='fmsg ok';msg.textContent='Sent! Thanks, we got your message.';
    setTimeout(()=>{location.href=href('thank-you/')},700);
-  }catch(err){clearTimeout(t);msg.className='fmsg err';msg.innerHTML=`That didn't go through. Please try again, or email us at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;btn.disabled=false;btn.innerHTML=label}
+  }catch(err){clearTimeout(t);msg.className='fmsg err';msg.innerHTML=`That didn't go through. Please try again, or email us at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.<br><small style="font-weight:400;opacity:.75">Reason: ${esc(err.name==='AbortError'?'timed out':err.message||'unknown')}</small>`;btn.disabled=false;btn.innerHTML=label}
  })});
 
 /* ---------- cursor follower ---------- */
