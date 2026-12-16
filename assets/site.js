@@ -197,25 +197,19 @@ if(ck){const boxes=[...ck.querySelectorAll('input[type=checkbox]')],KEY='dw-chec
 /* ---------- audit prefill from checklist ---------- */
 const at=$('#auditTasks');if(at&&!$('#checklist')){try{const l=JSON.parse(localStorage.getItem('dw-check')||'[]');if(l.length&&!at.value)at.value=l.join('\n')}catch(e){}}
 
-/* ---------- forms (FormSubmit, sends to CONFIG.email) ---------- */
+/* ---------- forms (standard POST to FormSubmit, which emails CONFIG.email) ---------- */
 $$('form[data-form]').forEach(f=>{
- const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]'),label=btn?btn.innerHTML:'';
- f.addEventListener('submit',async e=>{e.preventDefault();
+ const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
+ f.addEventListener('submit',e=>{
   f.querySelectorAll('.field-err').forEach(x=>x.remove());let bad=null;
   f.querySelectorAll('[required]').forEach(el=>{const v=el.value.trim();let m='';
    if(!v)m='Please fill this in.';else if(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))m='Please enter a valid email address.';
    if(m){const p=document.createElement('span');p.className='field-err';p.textContent=m;el.closest('label').appendChild(p);el.setAttribute('aria-invalid','true');bad=bad||el}else el.removeAttribute('aria-invalid')});
-  if(bad){bad.focus();return}
-  const data=Object.fromEntries(new FormData(f).entries());
-  if(data._honey)return;
-  btn.disabled=true;btn.textContent='Sending…';msg.className='fmsg';msg.textContent='';
-  try{const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed');
-   track('generate_lead',{form:f.dataset.form});
-   msg.className='fmsg ok';msg.textContent='Thanks! Your message is on its way. Taking you to the next step…';
-   setTimeout(()=>{location.href=href('thank-you/')+'?from='+encodeURIComponent(f.dataset.form)},900);
-  }catch(err){msg.className='fmsg err';msg.innerHTML=`We couldn't send that. Please email us at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;btn.disabled=false;btn.innerHTML=label}
+  const hp=f.querySelector('[name=_honey]');
+  if(bad||(hp&&hp.value)){e.preventDefault();if(bad)bad.focus();return}
+  track('generate_lead',{form:f.dataset.form});
+  if(btn){btn.textContent='Sending…';btn.style.opacity='.7'}
+  if(msg){msg.className='fmsg';msg.textContent='Sending your message…'}
  })});
 
 /* ---------- cursor follower ---------- */
