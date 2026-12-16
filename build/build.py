@@ -10,6 +10,9 @@ E = html.escape
 SV = {s["slug"]: s for s in SERVICES}
 IN = {i["slug"]: i for i in INDUSTRIES}
 PAGES = []  # (path, priority)
+IICON = {"dentists":"tooth","clinics":"heart","gyms-and-coaches":"dumbbell","salons-and-spas":"scissors","restaurants":"cup","hotels":"bed","automotive":"car","travel-agencies":"plane","retail":"bag","real-estate":"home","law-firms":"scale","marketing-agencies":"mega","education":"cap","finance-and-accounting":"calc","recruitment":"brief","ecommerce":"cart","tech-and-saas":"code","manufacturing":"factory","logistics":"truck","construction":"hammer"}
+def icard(i, more="See the plan →"): return f'<a href="@/industries/{i["slug"]}/">{g(IICON.get(i["slug"],"bolt"))}<b>{i["name"]}</b><span>{E(i["tag"])}</span><i>{more}</i></a>'
+
 
 LOGO = '<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B1020"/><path d="M22 16v32h10a16 16 0 0 0 0-32z" fill="none" stroke="#fff" stroke-width="5"/><circle cx="22" cy="16" r="5" fill="#C6F432"/><circle cx="22" cy="48" r="5" fill="#C6F432"/><circle cx="48" cy="32" r="4.5" fill="#0B1020" stroke="#C6F432" stroke-width="2.5"/></svg>'
 ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Digiwork", "alternateName": "Digiwork agency", "url": SITE,
@@ -215,7 +218,7 @@ home = f'''
  <div class="rules three"><div><b>You own it</b><p>Everything runs on your accounts, or we host it for you.</p></div><div><b>A person where it matters</b><p>Sensitive steps wait for your approval before anything goes out.</p></div><div><b>Plain language</b><p>No jargon. Every system comes with a short walkthrough for your team.</p></div></div>
 </div></section>
 <section id="who"><div class="wrap"><div class="sec-head rv"><h2>Made for every kind of business</h2><p>If your team repeats the same task every day, we can probably automate it. Pick your industry to see what we'd build.</p></div></div>
- <div class="marq"><div class="tr">{ind_pills(INDUSTRIES[:4])}</div></div><div class="marq rev"><div class="tr">{ind_pills(INDUSTRIES[4:])}</div></div>
+ <div class="marq"><div class="tr">{ind_pills(INDUSTRIES[::2])}</div></div><div class="marq rev"><div class="tr">{ind_pills(INDUSTRIES[1::2])}</div></div>
  <div class="wrap"><div class="rules three"><div class="rv"><b>Answer every lead</b><p>Messages, calls and form fills get a reply in seconds, at any hour.</p></div><div class="rv" style="--d:.08s"><b>Stay visible</b><p>Content goes out on schedule without you filming and editing every day.</p></div><div class="rv" style="--d:.16s"><b>Know your numbers</b><p>Leads, sales and follow-ups live in one place instead of chats and notebooks.</p></div></div></div>
 </section>
 <section class="dark"><div class="wrap split2">
@@ -249,7 +252,7 @@ for s in SERVICES:
     deliver = "".join(f'<div class="card rv" style="--d:{i*.05:.2f}s"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(s["deliver"]))
     steps = "".join(f'<li class="rv" style="--d:{i*.08:.2f}s"><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(s["steps"]))
     inds = [i for i in INDUSTRIES if any(b[2] == s["slug"] for b in i["builds"])]
-    indl = "".join(f'<a href="@/industries/{i["slug"]}/"><b>{i["name"]}</b><span>{E(i["tag"])}</span><i>See the plan →</i></a>' for i in inds[:8])
+    indl = "".join(icard(i) for i in inds[:8])
     vis = "" if s["visual"] == "flow" else visual(s["visual"])
     solo = " solo" if s["visual"] == "flow" else ""
     others = "".join(f'<a class="card" href="@/services/{o["slug"]}/">{g(o["icon"])}<h3>{o["name"]}</h3><p>{E(o["short"])}</p><span class="more">Learn more <span class="ar">→</span></span></a>' for o in SERVICES if o["slug"] != s["slug"])
@@ -271,13 +274,15 @@ for s in SERVICES:
          [crumbs_ld(trail), {"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": SITE + "#org"}, "areaServed": "Worldwide", "url": SITE + f'services/{s["slug"]}/'}, faq_ld(s["faq"])], "0.9")
 
 # ---------------- INDUSTRIES ----------------
-cards = "".join(f'<a href="@/industries/{i["slug"]}/"><b>{i["name"]}</b><span>{E(i["tag"])}</span><i>See the plan →</i></a>' for i in INDUSTRIES)
+cards = "".join(f'<h2 class="grp rv">{E(gn)}</h2><div class="ind rv">' + "".join(icard(i) for i in INDUSTRIES if i.get("grp")==gi) + '</div>' for gi, gn in enumerate(GROUPS))
 ib = f'''<section class="phero solo dots"><div class="wrap"><div>{crumbs([("Home",""),("Industries","industries/")])}
- <h1 class="split">AI automation for <em>your industry</em></h1><p class="lede fade-in">Every business repeats different tasks. Pick yours to see the problems we solve, the systems we build and an AI agent running a real flow.</p></div></div></section>
-<section class="white" style="padding-top:64px"><div class="wrap"><div class="ind rv">{cards}</div>
+ <h1 class="split">AI automation for <em>your industry</em></h1><p class="lede fade-in">From local clinics to tech companies and manufacturers, every business repeats different tasks. Pick yours to see the problems we solve, the systems we build and an AI agent running a real flow.</p></div></div></section>
+<section class="white" style="padding-top:64px"><div class="wrap">{cards}
  <p style="margin-top:28px" class="muted">Don't see yours? We work with any business that repeats the same tasks every day. <a class="tlink" href="@/contact/">Tell us about yours →</a></p></div></section>
+<section class="dark"><div class="wrap split2"><div class="rv"><h2>Bigger teams, bigger systems</h2><p class="lede" style="margin-top:18px">For tech companies, manufacturers, logistics firms and multi-branch businesses, we build automation that fits how larger teams work.</p><div class="ctas" style="margin-top:28px">{book(where="enterprise")}</div></div>
+ <ul class="feed rv" style="min-height:0"><li>{g("cloud")}<span><b>Self-hosted n8n</b><small>Runs in your own cloud, so data stays with you</small></span><span class="done">✓</span></li><li>{g("lock")}<span><b>Access you control</b><small>Agents only see the systems you connect</small></span><span class="done">✓</span></li><li>{g("hand")}<span><b>Approval steps</b><small>A person signs off on sensitive actions</small></span><span class="done">✓</span></li><li>{g("chart")}<span><b>Run logs and monitoring</b><small>Every run recorded and watched</small></span><span class="done">✓</span></li></ul></div></section>
 {cta_band()}'''
-page("industries/", "AI automation by industry | Digiwork", "AI assistants, n8n agents, websites and content for dentists, clinics, real estate, restaurants, gyms, salons, law firms and e-commerce brands.", ib, [crumbs_ld([("Home",""),("Industries","industries/")])], "0.8")
+page("industries/", "AI automation by industry | Digiwork", "AI assistants, n8n agents, websites and content for 20 industries, from clinics, salons and restaurants to tech companies, manufacturers, logistics firms and agencies.", ib, [crumbs_ld([("Home",""),("Industries","industries/")])], "0.8")
 
 for i in INDUSTRIES:
     trail = [("Home",""),("Industries","industries/"),(i["name"],f'industries/{i["slug"]}/')]
@@ -289,11 +294,11 @@ for i in INDUSTRIES:
  <h1 class="split">{E(i["h1"])}</h1><p class="lede fade-in">{E(i["lede"])}</p>
  <div class="ctas fade-in" style="--d:.5s">{book(where=i["slug"])}<a class="btn ghost" href="#agents">Watch an agent work</a></div></div>
  <div class="fade-in" style="--d:.3s">{visual("chat", i["chat"])}</div></div></section>
-<section class="white"><div class="wrap split2 top"><div class="rv"><h2>What slows {i["name"].lower()} down</h2><p class="lede" style="margin-top:18px">The same problems come up on almost every call with {i["name"].lower()}.</p></div><ul class="xlist rv">{pains}</ul></div></section>
-<section><div class="wrap"><div class="sec-head rv"><h2>What we build for {i["name"].lower()}</h2><p>Start with the one that saves the most time, then connect the rest.</p></div><div class="grid two">{builds}</div></div></section>
-{agents_section(only=i["agents"], title=f"Agents that fit {i['name'].lower()}", sub="Three n8n agents we'd start with. Pick one to watch its flow run.")}
+<section class="white"><div class="wrap split2 top"><div class="rv"><h2>What slows {i.get("low",i["name"].lower())} down</h2><p class="lede" style="margin-top:18px">The same problems come up on almost every call with {i.get("low",i["name"].lower())}.</p></div><ul class="xlist rv">{pains}</ul></div></section>
+<section><div class="wrap"><div class="sec-head rv"><h2>What we build for {i.get("low",i["name"].lower())}</h2><p>Start with the one that saves the most time, then connect the rest.</p></div><div class="grid two">{builds}</div></div></section>
+{agents_section(only=i["agents"], title=f"Agents that fit {i.get('low',i['name'].lower())}", sub="Three n8n agents we'd start with. Pick one to watch its flow run.")}
 {faq_block(i["faq"])}
-{cta_band(h="Let's automate your " + {"dentists":"clinic","clinics":"clinic","real-estate":"agency","restaurants":"restaurant","gyms-and-coaches":"gym","salons-and-spas":"salon","law-firms":"firm","ecommerce":"store"}[i["slug"]], p="Book a free 15-minute call, or get a free AI audit first.")}'''
+{cta_band(h="Let's automate your " + {"dentists":"clinic","clinics":"clinic","real-estate":"agency","restaurants":"restaurant","gyms-and-coaches":"gym","salons-and-spas":"salon","law-firms":"firm","ecommerce":"store","tech-and-saas":"company","marketing-agencies":"agency","manufacturing":"operations","logistics":"operations","construction":"projects","hotels":"guest experience","education":"admissions","finance-and-accounting":"firm","automotive":"dealership","travel-agencies":"agency","recruitment":"hiring","retail":"shop"}.get(i["slug"],"business"), p="Book a free 15-minute call, or get a free AI audit first.")}'''
     page(f'industries/{i["slug"]}/', title, desc, body, [crumbs_ld(trail), faq_ld(i["faq"])], "0.8")
 
 # ---------------- PRICING ----------------
