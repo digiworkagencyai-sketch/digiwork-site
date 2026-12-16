@@ -93,8 +93,8 @@ NEEDS = [s["name"] for s in SERVICES] + ["Brand design", "Not sure yet"]
 def contact_form(kind="contact", title_btn="Send and book my call"):
     opts = "".join(f"<option>{E(n)}</option>" for n in NEEDS)
     return f'''<form class="f" data-form="{kind}" action="https://api.web3forms.com/submit" method="POST" novalidate>
- <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/thank-you/">
- <input type="hidden" name="_next" value="https://digiwork.online/thank-you/">
+ <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/resources/automation-checklist/?sent=1">
+ <input type="hidden" name="_next" value="https://digiwork.online/resources/automation-checklist/?sent=1">
  <input type="hidden" name="_subject" value="New {kind} enquiry from digiwork.online"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
  <label class="hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
  <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
@@ -354,8 +354,8 @@ audit = f'''<section class="phero dots"><div class="wrap" style="align-items:sta
  <ul class="ticks fade-in" style="--d:.5s"><li>Free, with no call needed</li><li>Written for your business, not a template</li><li>Sent by email, usually within two working days</li></ul>
  <p class="fade-in muted" style="--d:.6s;margin-top:22px">Want a head start? <a class="tlink" href="@/resources/automation-checklist/">Tick your tasks in the checklist</a> and they'll be added here.</p></div>
  <div class="fade-in" style="--d:.3s"><form class="f" data-form="audit" action="https://api.web3forms.com/submit" method="POST" novalidate>
- <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/thank-you/">
-  <input type="hidden" name="_next" value="https://digiwork.online/thank-you/">
+ <input type="hidden" name="access_key" value="f41b9970-cf64-4e04-beb6-42fc974b6282"><input type="hidden" name="redirect" value="https://digiwork.online/resources/automation-checklist/?sent=1">
+  <input type="hidden" name="_next" value="https://digiwork.online/resources/automation-checklist/?sent=1">
   <input type="hidden" name="_subject" value="Free AI audit request from digiwork.online"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
   <label class="hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
   <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
@@ -372,7 +372,8 @@ tr = [("Home",""),("Automation checklist","resources/automation-checklist/")]
 groups = "".join(f'<fieldset class="rv"><legend>{E(t)}</legend>' + "".join(f'<label><input type="checkbox" value="{E(a)}"><span>{E(a)}{f"<small>{E(b)}</small>" if b else ""}</span></label>' for a, b in items) + '</fieldset>' for t, items in CHECKLIST)
 n = sum(len(x[1]) for x in CHECKLIST)
 check = f'''<section class="phero solo dots"><div class="wrap"><div>{crumbs(tr)}
- <h1 class="split">{n} business tasks you can <em>automate with AI</em></h1><p class="lede fade-in">Tick every task your team still does by hand. Your score shows how much work an AI system could take over, and you can send the list for a free audit.</p></div></div></section>
+ <h1 class="split">{n} business tasks you can <em>automate with AI</em></h1><p class="fmsg ok" id="sentNote" hidden style="margin:0 0 22px;max-width:640px;font-size:16px">✓ Thanks, your message reached us at query@digiwork.online. We'll reply by email, usually within one working day. While you wait, tick the tasks you'd like to automate.</p>
+ <p class="lede fade-in">Tick every task your team still does by hand. Your score shows how much work an AI system could take over, and you can send the list for a free audit.</p></div></div></section>
 <section style="padding-top:24px"><div class="wrap split2 top cl">
  <div class="check" id="checklist">{groups}</div>
  <aside class="score" aria-live="polite"><span>Tasks you could automate</span><strong><span id="sNum">0</span><small style="font-size:22px;color:var(--mist)"> / {n}</small></strong><div class="barx"><b id="sBar"></b></div><p id="sMsg" style="color:var(--mist)"></p>
@@ -406,9 +407,6 @@ prose("terms/", "Terms of use", "Terms of use | Digiwork", "The terms for using 
 ])
 
 # ---------------- THANK YOU + 404 ----------------
-page("thank-you/", "Thanks, we got your message | Digiwork", "Your message reached Digiwork.", f'''<section class="phero solo dots" style="padding:96px 0 120px"><div class="wrap"><div>
- <h1 class="split">Thanks, <em>we got it.</em></h1><p class="lede fade-in">Your message is in our inbox at query@digiwork.online. We'll reply by email, usually within one working day. Check your spam folder if you don't see us.</p>
- <div class="ctas fade-in" style="--d:.5s"><a class="btn lime" href="@/resources/automation-checklist/">Open the automation checklist <span class="ar">→</span></a><a class="btn ghost" href="@/">Back to home</a></div></div></div></section>''', noindex=True)
 page("404.html", "Page not found | Digiwork", "This page doesn't exist.", f'''<section class="phero solo dots" style="padding:96px 0 120px"><div class="wrap"><div>
  <h1>This page doesn't exist.</h1><p class="lede" style="margin:20px 0 30px">The link may be old or mistyped. Try one of these instead.</p>
  <div class="ctas"><a class="btn lime" href="@/">Go to the home page</a><a class="btn ghost" href="@/services/">See our services</a></div></div></div></section>''', noindex=True)
