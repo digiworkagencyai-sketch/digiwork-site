@@ -53,7 +53,7 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(11,16,
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif}
 .logo svg{transition:transform .5s var(--ease)}.logo:hover svg{transform:rotate(-12deg) scale(1.06)}
-.logo span{color:var(--slate);font-weight:500}
+.logo span{color:var(--slate);font-weight:500;margin-left:-3px}
 nav{display:flex;gap:26px;align-items:center}
 nav a:not(.btn){position:relative;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
@@ -68,14 +68,15 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
  #mnav{display:grid;position:absolute;left:0;right:0;top:72px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 20px;gap:4px;clip-path:inset(0 0 100% 0);transition:clip-path .4s var(--ease)}
  #mnav.open{clip-path:inset(0 0 0 0)}
  #mnav a{display:block;padding:14px 0;font:700 24px "Space Grotesk",sans-serif;text-decoration:none;border-bottom:1px solid var(--line)}}
-@media(max-width:420px){.logo span{display:none}nav .btn{padding:0 14px;font-size:14px}}
+@media(max-width:520px){nav .btn{display:none}}
+@media(max-width:360px){.logo{font-size:19px;gap:8px}.logo svg{width:30px;height:30px}}
 </style>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="ring"></div>
 <header id="hdr">
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Digiwork home">
    <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B1020"/><path d="M22 16v32h10a16 16 0 0 0 0-32z" fill="none" stroke="#fff" stroke-width="5"/><circle cx="22" cy="16" r="5" fill="#C6F432"/><circle cx="22" cy="48" r="5" fill="#C6F432"/><circle cx="48" cy="32" r="4.5" fill="#0B1020" stroke="#C6F432" stroke-width="2.5"/></svg>
-   digiwork<span>.ai</span>
+   digiwork <span>agency</span>
   </a>
   <nav>
    <a href="#services">Services</a>
@@ -380,7 +381,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--lime)}
 </style>
 <footer>
  <div class="wrap">
-  <div class="big rv">digiwork<span>.ai</span></div>
+  <div class="big rv">digiwork <span>agency</span></div>
   <div class="row">
    <span>AI digital workers for your business</span>
    <span><a href="#services">Services</a> · <a href="#agents">AI agents</a> · <a href="mailto:query@digiwork.online">query@digiwork.online</a></span>
