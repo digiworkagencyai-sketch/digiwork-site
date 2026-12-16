@@ -6,6 +6,8 @@ SITE = "https://digiwork.online/"
 OUT = sys.argv[1]
 PREVIEW = len(sys.argv) > 2 and sys.argv[2] == "preview"
 TODAY = datetime.date.today().isoformat()
+import hashlib
+VER = {n: hashlib.md5(open(f"/home/claude/digiwork-site/assets/{n}","rb").read()).hexdigest()[:8] for n in ("site.css","site.js")}
 E = html.escape
 SV = {s["slug"]: s for s in SERVICES}
 IN = {i["slug"]: i for i in INDUSTRIES}
@@ -163,7 +165,7 @@ def page(path, title, desc, body, lds=(), prio="0.7", noindex=False, data=""):
 <link rel="icon" href="@/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="@/assets/apple-touch-icon.png">
 <link rel="preload" href="@/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="@/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="@/assets/site.css">
+<link rel="stylesheet" href="@/assets/site.css?v={VER['site.css']}">
 <script type="application/ld+json">{ld}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -174,7 +176,7 @@ def page(path, title, desc, body, lds=(), prio="0.7", noindex=False, data=""):
 </main>
 {footer()}
 {'<script>window.DW_INDEX=1</script>' if PREVIEW else ''}{data}
-<script src="@/assets/site.js"></script>
+<script src="@/assets/site.js?v={VER['site.js']}"></script>
 </body>
 </html>'''
     depth = path.count("/")
