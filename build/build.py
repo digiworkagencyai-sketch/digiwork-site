@@ -71,7 +71,7 @@ def footer():
  </div>
  <div class="frow"><span>© <span data-year>{TODAY[:4]}</span> Digiwork · <a href="@/privacy/">Privacy</a> · <a href="@/terms/">Terms</a></span><span>Product names and logos are trademarks of their owners.</span></div>
 </div></footer>
-<a class="wa" id="wa" href="#" aria-label="Chat with Digiwork on WhatsApp" target="_blank" rel="noopener"><img src="@/assets/icons/whatsapp.svg" alt="" width="30" height="30"></a>'''
+<a class="wa" id="wa" href="#" aria-label="Chat with Digiwork on WhatsApp" target="_blank" rel="noopener"><img src="@/assets/icons/whatsapp-white.svg" alt="" width="30" height="30"></a>'''
 
 def faq_block(items, title="Questions, answered", cls=""):
     d = "".join(f'<details{"" if i else " open"}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(items))
