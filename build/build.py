@@ -168,6 +168,8 @@ def page(path, title, desc, body, lds=(), prio="0.7", noindex=False, data=""):
 <link rel="preload" href="@/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="@/assets/site.css?v={VER['site.css']}">
 <script type="application/ld+json">{ld}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XXWYBC40Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-5XXWYBC40Q');</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
