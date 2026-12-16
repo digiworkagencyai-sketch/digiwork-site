@@ -2,7 +2,7 @@
 const CONFIG={
  email:"query@digiwork.online",
  whatsapp:"971523787903",      // international format, digits only, e.g. "923001234567". Empty = no WhatsApp button.
- calendly:"",        // e.g. "https://calendly.com/digiwork/15min". Empty = booking buttons go to the contact page.
+ calendly:"https://calendly.com/query-digiwork/30min",      // e.g. "https://calendly.com/digiwork/15min". Empty = booking buttons go to the contact page.
  ga4:"",             // e.g. "G-XXXXXXXXXX". Empty = no Google Analytics.
  metaPixel:"",       // e.g. "123456789012345". Empty = no Meta pixel.
  web3formsKey:"f41b9970-cf64-4e04-beb6-42fc974b6282"     // access key from web3forms.com. Empty = forms fall back to FormSubmit.
