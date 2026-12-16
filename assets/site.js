@@ -1,7 +1,7 @@
 /* Digiwork site script. Edit CONFIG to switch features on. */
 const CONFIG={
  email:"query@digiwork.online",
- whatsapp:"",        // international format, digits only, e.g. "923001234567". Empty = no WhatsApp button.
+ whatsapp:"971523787903",      // international format, digits only, e.g. "923001234567". Empty = no WhatsApp button.
  calendly:"",        // e.g. "https://calendly.com/digiwork/15min". Empty = booking buttons go to the contact page.
  ga4:"",             // e.g. "G-XXXXXXXXXX". Empty = no Google Analytics.
  metaPixel:"",       // e.g. "123456789012345". Empty = no Meta pixel.

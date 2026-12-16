@@ -391,7 +391,7 @@ form.f button[disabled]{opacity:.6;pointer-events:none}
 /* whatsapp float */
 .wa{position:fixed;right:20px;bottom:20px;z-index:45;width:58px;height:58px;border-radius:50%;background:#25D366;display:none;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
 .wa.show{display:grid}.wa:hover{transform:scale(1.08)}
-.wa img{width:30px;height:30px;filter:brightness(0) invert(1)}
+.wa img{width:30px;height:30px}
 
 /* footer */
 footer.foot{background:var(--ink);color:var(--mist);padding:72px 0 32px;font-size:15px}
